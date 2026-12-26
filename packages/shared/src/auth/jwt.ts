@@ -20,7 +20,7 @@ export function verifyToken(token: string): JwtPayload {
   const decodeToken = jwt.verify(token, extractJwtSecret());
 
   if (
-    decodeToken !== "object" ||
+    typeof decodeToken !== "object" ||
     decodeToken === null ||
     typeof decodeToken.userId !== "string" ||
     (decodeToken.role !== "USER" && decodeToken.role !== "ADMIN")

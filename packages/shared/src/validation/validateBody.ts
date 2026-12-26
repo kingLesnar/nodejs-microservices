@@ -14,8 +14,6 @@ export function validateBody(schema: ZodSchema) {
 
       return next(new AppError(400, message));
     }
-    console.log("going outasideee inside validate");
-
     req.body = result.data;
     next();
   };

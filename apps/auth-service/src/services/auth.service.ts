@@ -1,10 +1,9 @@
 import { LoginInput } from "./../schemas/auth.schemas";
-import { AppError } from "shared";
+import { AppError, signToken } from "shared";
 import { createUser, findByEmail, findById } from "../repositories/user.repo";
 import { RegisterInput } from "../schemas/auth.schemas";
 import bcrypt from "bcryptjs";
 import { convertToPublicUser } from "../utils/auth.utils";
-import { signToken } from "../utils/jwt";
 
 export async function register(input: RegisterInput) {
   const existing = await findByEmail(input.email);
