@@ -4,7 +4,7 @@ import { AppError } from "../errors/AppError";
 //read GATEWAY_SECRET from env
 //compare with incoming x-gateway-secret
 // match -> next() mismatch/missing -> 403
-export function requreGatewaySecret(
+export function requireGatewaySecret(
   req: Request,
   _res: Response,
   next: NextFunction,

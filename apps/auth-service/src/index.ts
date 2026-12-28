@@ -7,7 +7,7 @@ import {
   logger,
   successResponse,
   errorHandler,
-  requreGatewaySecret,
+  requireGatewaySecret,
 } from "shared";
 import authRoutes from "./routes/auth.routes";
 
@@ -23,7 +23,7 @@ app.use(express.json());
 app.get("/health", (_req, res) => {
   successResponse(res, { service: "auth-service" });
 });
-app.use("/auth", requreGatewaySecret, authRoutes);
+app.use("/auth", requireGatewaySecret, authRoutes);
 
 app.use((_req, _res, next) => {
   next(new AppError(404, "Route not found"));

@@ -23,6 +23,16 @@ const rbacRules: RbacRule[] = [
     path: "/auth/me",
     roles: ["USER", "ADMIN"],
   },
+  {
+    method: "POST",
+    path: "/tasks/create",
+    roles: ["USER", "ADMIN"],
+  },
+  {
+    method: "GET",
+    path: "/tasks/getAll",
+    roles: ["USER", "ADMIN"],
+  },
 ];
 
 function matchPath(pattern: string, actual: string) {

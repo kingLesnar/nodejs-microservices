@@ -7,4 +7,4 @@ export { successResponse, failResponse } from "./response/response";
 export { validateBody } from "./validation/validateBody";
 export type { JwtPayload, UserRole } from "./auth/types";
 export { signToken, verifyToken } from "./auth/jwt";
-export { requreGatewaySecret } from "./auth/gatewayAuth";
+export { requireGatewaySecret } from "./auth/gatewayAuth";

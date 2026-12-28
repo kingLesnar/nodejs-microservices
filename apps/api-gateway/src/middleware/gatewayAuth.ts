@@ -60,7 +60,7 @@ export function gatewayAuth(req: Request, _res: Response, next: NextFunction) {
     const authHeader = req.header("authorization");
 
     if (!authHeader?.startsWith("Bearer ")) {
-      throw new AppError(400, "Missing Auth Token");
+      throw new AppError(400, "Missing or invalid Auth Token");
     }
     const token = authHeader.slice("Bearer ".length).trim();
     const payload = verifyToken(token);
@@ -82,7 +82,6 @@ export function gatewayAuth(req: Request, _res: Response, next: NextFunction) {
       );
     }
 
-    console.log(allowedRoles, "  allowedRolesallowedRolesallowedRoles");
     attachUserHeaders(req, payload.userId, payload.role);
     next();
   } catch (error) {
