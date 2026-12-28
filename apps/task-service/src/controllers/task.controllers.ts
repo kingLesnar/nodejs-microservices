@@ -33,7 +33,6 @@ export async function listTasks(
   next: NextFunction,
 ) {
   try {
-    console.log("listTasks got hit ->>>>.");
     const { userId, role } = requireIdentity(req);
     const tasks = await taskService.listTasks(userId, role);
 
@@ -49,9 +48,10 @@ export async function getSingleTask(
 ) {
   try {
     const { userId, role } = requireIdentity(req);
-    const task = await taskService.getSingleTask(req.body, userId);
+    const id = String(req.params.id);
+    const task = await taskService.getSingleTask(id, userId, role);
 
-    successResponse(res, { task }, 201);
+    successResponse(res, { task });
   } catch (error) {
     next(error);
   }
@@ -63,9 +63,27 @@ export async function deleteSingleTasks(
 ) {
   try {
     const { userId } = requireIdentity(req);
-    const task = await taskService.deleteSingleTasks(req.body, userId);
+    const task = await taskService.deleteSingleTask(req.body, userId);
 
     successResponse(res, { task }, 201);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function updateSingleTask(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const { userId, role } = requireIdentity(req);
+    const { status } = req.body;
+    const id = String(req.params.id);
+
+    const task = await taskService.updateSingleTask(id, userId, role, status);
+
+    successResponse(res, { task }, 200);
   } catch (error) {
     next(error);
   }

@@ -58,12 +58,12 @@ app.use(
 );
 
 app.use(
-  "/tasks",
+  "/task",
   gatewayAuth,
   createProxyMiddleware({
     target: TASK_SERVICE_URL,
     changeOrigin: true,
-    pathRewrite: (path) => `/tasks/${path}`,
+    pathRewrite: (path) => `/task/${path}`,
   }),
 );
 

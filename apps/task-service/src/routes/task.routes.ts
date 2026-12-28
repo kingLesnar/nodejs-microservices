@@ -1,6 +1,6 @@
 import { validateBody } from "shared";
 import { Router } from "express";
-import { createTaskSchema } from "../schemas/task.schemas";
+import { createTaskSchema, updateTaskSchema } from "../schemas/task.schemas";
 import * as taskController from "../controllers/task.controllers";
 
 const router = Router();
@@ -11,5 +11,12 @@ router.post(
   taskController.createTask,
 );
 
-router.get("/getAll", validateBody(createTaskSchema), taskController.listTasks);
+router.get("/getAll", taskController.listTasks);
+router.get("/:id", taskController.getSingleTask);
+router.put(
+  "/update/:id",
+  validateBody(updateTaskSchema),
+  taskController.updateSingleTask,
+);
+
 export default router;

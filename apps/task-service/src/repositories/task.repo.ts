@@ -1,5 +1,5 @@
 import { Task } from "./../utils/types";
-import { getPool } from "shared";
+import { AppError, getPool } from "shared";
 
 export async function createTask(input: {
   title: string;
@@ -67,4 +67,21 @@ export async function deleteTaskById(id: string): Promise<boolean> {
   );
 
   return (result.rowCount ?? 0) > 0;
+}
+
+export async function findSingleTaskByIdAndUpdate(
+  id: string,
+  status: string,
+): Promise<Task> {
+  try {
+    const result = await getPool().query<Task>(
+      `UPDATE tasks SET status = $2  WHERE id= $1 
+    RETURNING id, title, status,created_by, created_at,updated_at`,
+      [id, status],
+    );
+
+    return result.rows[0];
+  } catch (error) {
+    throw new AppError(500, "Internal server Error");
+  }
 }

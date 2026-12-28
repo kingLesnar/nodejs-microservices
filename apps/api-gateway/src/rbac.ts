@@ -25,12 +25,22 @@ const rbacRules: RbacRule[] = [
   },
   {
     method: "POST",
-    path: "/tasks/create",
+    path: "/task/create",
     roles: ["USER", "ADMIN"],
   },
   {
     method: "GET",
-    path: "/tasks/getAll",
+    path: "/task/getAll",
+    roles: ["USER", "ADMIN"],
+  },
+  {
+    method: "GET",
+    path: "/task/:id",
+    roles: ["USER", "ADMIN"],
+  },
+  {
+    method: "PUT",
+    path: "/task/update/:id",
     roles: ["USER", "ADMIN"],
   },
 ];

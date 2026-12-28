@@ -18,7 +18,7 @@ const app = express();
 
 app.use(httpLogger);
 app.use(express.json());
-app.use("/tasks", requireGatewaySecret, taskRoutes);
+app.use("/task", requireGatewaySecret, taskRoutes);
 app.get("/health", (_req, res) => {
   successResponse(res, { service: "task-service" });
 });
