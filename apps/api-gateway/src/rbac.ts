@@ -39,6 +39,11 @@ const rbacRules: RbacRule[] = [
     roles: ["USER", "ADMIN"],
   },
   {
+    method: "DELETE",
+    path: "/task/:id",
+    roles: ["ADMIN"],
+  },
+  {
     method: "PUT",
     path: "/task/update/:id",
     roles: ["USER", "ADMIN"],

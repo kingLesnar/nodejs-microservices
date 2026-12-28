@@ -36,12 +36,18 @@ export async function getSingleTask(id: string, userId: string, role: string) {
 
   return convertToPublicTask(task);
 }
-export async function deleteSingleTask(userId: string, role: string) {
-  if (!userId || !role) {
-    throw new AppError(401, "Missing user identity");
+export async function deleteSingleTask(id: string, role: string) {
+  if (role !== "ADMIN") {
+    throw new AppError(403, "Forbidden");
   }
-  const tasks = await taskRepo.listTasks({ userId, role });
-  return tasks.map(convertToPublicTask);
+
+  const task = await taskRepo.findSingleTaskById(id);
+  if (!task) {
+    throw new AppError(404, "Task not found");
+  }
+
+  await taskRepo.deleteTaskById(id);
+  return { id };
 }
 
 export async function updateSingleTask(

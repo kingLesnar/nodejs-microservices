@@ -56,16 +56,17 @@ export async function getSingleTask(
     next(error);
   }
 }
-export async function deleteSingleTasks(
+export async function deleteSingleTask(
   req: Request,
   res: Response,
   next: NextFunction,
 ) {
   try {
-    const { userId } = requireIdentity(req);
-    const task = await taskService.deleteSingleTask(req.body, userId);
+    const { role } = requireIdentity(req);
+    const id = String(req.params.id);
+    const deletedResult = await taskService.deleteSingleTask(id, role);
 
-    successResponse(res, { task }, 201);
+    successResponse(res, deletedResult);
   } catch (error) {
     next(error);
   }

@@ -13,6 +13,7 @@ router.post(
 
 router.get("/getAll", taskController.listTasks);
 router.get("/:id", taskController.getSingleTask);
+router.delete("/:id", taskController.deleteSingleTask);
 router.put(
   "/update/:id",
   validateBody(updateTaskSchema),
