@@ -48,6 +48,16 @@ const rbacRules: RbacRule[] = [
     path: "/task/update/:id",
     roles: ["USER", "ADMIN"],
   },
+  {
+    method: "POST",
+    path: "/task/:taskId/attachment",
+    roles: ["USER", "ADMIN"],
+  },
+  {
+    method: "POST",
+    path: "/task/attachment",
+    roles: ["USER", "ADMIN"],
+  },
 ];
 
 function matchPath(pattern: string, actual: string) {

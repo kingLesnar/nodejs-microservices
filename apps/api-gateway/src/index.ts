@@ -24,6 +24,8 @@ const AUTH_SERVICE_URL =
 
 const TASK_SERVICE_URL =
   process.env.TASK_SERVICE_URL || "http://localhost:3002";
+const MEDIA_SERVICE_URL =
+  process.env.MEDIA_SERVICE_URL || "http://localhost:3003";
 const app = express();
 
 // secure default http headers
@@ -57,15 +59,23 @@ app.use(
   }),
 );
 
-app.use(
-  "/task",
-  gatewayAuth,
-  createProxyMiddleware({
-    target: TASK_SERVICE_URL,
-    changeOrigin: true,
-    pathRewrite: (path) => `/task/${path}`,
-  }),
-);
+const taskProxy = createProxyMiddleware({
+  target: TASK_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => `/task/${path}`,
+});
+
+const mediaProxy = createProxyMiddleware({
+  target: MEDIA_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => `/task/${path}`,
+});
+app.use("/task", gatewayAuth, (req, res, next) => {
+  if (req.path.includes("/attachment")) {
+    return mediaProxy(req, res, next);
+  }
+  return taskProxy(req, res, next);
+});
 
 app.use((_req, _res, next) => {
   next(new AppError(404, "Route not found"));
